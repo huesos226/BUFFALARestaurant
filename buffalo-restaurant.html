@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>BUFFALO — Restaurante Premium · Remedios, Antioquia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C8A96E;--gold2:#E2C98A;--gold3:#A07840;
+  --bg:#080808;--bg2:#101010;--bg3:#161616;--bg4:#1e1e1e;
+  --border:#2a2a2a;--border2:#333;
+  --text:#F0EDE8;--text2:#9A9590;--text3:#5A5550;
+  --red:#8B1A1A;
+  --r:16px;--r2:12px;--r3:24px;
+}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Outfit',sans-serif;font-weight:400;
+  min-height:100vh;overflow-x:hidden;
+  padding-bottom:calc(100px + env(safe-area-inset-bottom));
+}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:2px}
+.font-display{font-family:'Cormorant Garamond',serif}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:700}
+.gold{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--gold3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* NAV */
+#navbar{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:60px;
+  background:rgba(8,8,8,.88);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:900;letter-spacing:.12em;line-height:1}
+.nav-tagline{font-size:10px;color:var(--text3);letter-spacing:.3em;text-transform:uppercase}
+.nav-status{font-size:10px;color:#4ade80;margin-top:2px;letter-spacing:.06em}
+
+/* HERO */
+#hero{position:relative;text-align:center;padding:56px 20px 36px;overflow:hidden}
+.hero-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 40% at 20% 60%,rgba(200,169,110,.07) 0%,transparent 70%),
+             radial-gradient(ellipse 50% 50% at 80% 30%,rgba(139,26,26,.06) 0%,transparent 70%);
+}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.eyebrow-line{width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow-line.r{background:linear-gradient(90deg,var(--gold),transparent)}
+#hero h1{font-size:clamp(72px,18vw,118px);line-height:.9;letter-spacing:-.01em;margin-bottom:8px}
+.hero-sub{font-size:13px;color:var(--text2);letter-spacing:.15em;margin-bottom:36px}
+.hero-divider{display:flex;align-items:center;justify-content:center;gap:16px}
+.hero-divider-line{flex:1;max-width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--border2))}
+.hero-divider-line.r{background:linear-gradient(90deg,var(--border2),transparent)}
+
+/* SEARCH */
+.search-wrap{padding:16px 16px 0}
+.search-box{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);
+  padding:10px 14px;transition:border-color .2s;
+}
+.search-box:focus-within{border-color:var(--gold3)}
+.search-box svg{flex-shrink:0;color:var(--text3)}
+.search-box input{
+  flex:1;background:none;border:none;outline:none;
+  color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;
+}
+.search-box input::placeholder{color:var(--text3)}
+
+/* CATS */
+.cat-wrap{
+  padding:14px 16px 0;overflow-x:auto;display:flex;gap:8px;
+  scrollbar-width:none;-ms-overflow-style:none;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+}
+.cat-wrap::-webkit-scrollbar{display:none}
+.cat-btn{
+  scroll-snap-align:start;flex-shrink:0;
+  display:flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:100px;
+  border:1px solid var(--border);background:var(--bg3);
+  color:var(--text2);font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.cat-btn:hover{border-color:var(--border2);color:var(--text)}
+.cat-btn.active{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-color:transparent;color:#080808;font-weight:600;
+  box-shadow:0 4px 18px rgba(200,169,110,.22);
+}
+.cat-count{font-size:10px;padding:2px 6px;border-radius:100px;background:rgba(0,0,0,.2);font-weight:600}
+.cat-btn:not(.active) .cat-count{background:var(--bg4);color:var(--text3)}
+
+/* SECTION */
+.section-label{display:flex;align-items:center;justify-content:space-between;padding:22px 16px 10px}
+.section-label h2{font-size:22px;letter-spacing:-.02em}
+.section-count{font-size:12px;color:var(--text3)}
+
+/* GRID */
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 12px}
+@media(min-width:540px){#grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){#grid{grid-template-columns:repeat(4,1fr)}}
+
+/* CARD */
+.card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:22px;overflow:hidden;
+  transition:border-color .25s,box-shadow .25s,transform .22s;
+  animation:fadeUp .4s ease both;
+  display:flex;flex-direction:column;
+}
+.card:hover{
+  border-color:rgba(200,169,110,.2);
+  box-shadow:0 8px 36px rgba(200,169,110,.07);
+  transform:translateY(-2px);
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.card-img{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--bg3);flex-shrink:0}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;display:block}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:.12;position:absolute;inset:0}
+.card-badge{
+  position:absolute;top:8px;left:8px;
+  font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 8px;border-radius:100px;
+  background:rgba(8,8,8,.78);color:var(--gold);
+  border:1px solid rgba(200,169,110,.2);backdrop-filter:blur(8px);
+}
+.card-body{padding:10px 10px 12px;flex:1;display:flex;flex-direction:column;gap:4px}
+.card-name{
+  font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;line-height:1.2;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-desc{
+  font-size:11px;color:var(--text3);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;
+}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:4px}
+.card-price{
+  font-size:13px;font-weight:600;white-space:nowrap;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.btn-add{
+  display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:9px;
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;
+  border:none;cursor:pointer;transition:all .18s;white-space:nowrap;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080808;
+  box-shadow:0 2px 10px rgba(200,169,110,.18);flex-shrink:0;
+}
+.btn-add:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-add:active{transform:scale(.96)}
+.qty-ctrl{
+  display:flex;align-items:center;gap:3px;
+  background:var(--bg3);border:1px solid rgba(200,169,110,.22);
+  border-radius:9px;padding:2px 3px;
+}
+.qty-btn{
+  width:24px;height:24px;border:none;border-radius:6px;cursor:pointer;
+  background:none;color:var(--gold);font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s,color .15s;line-height:1;font-weight:400;
+}
+.qty-btn:hover{background:var(--gold);color:#080808}
+.qty-num{min-width:18px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* EMPTY */
+#empty{display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;gap:12px;color:var(--text3);text-align:center}
+#empty .ei{font-size:48px;opacity:.25}
+
+/* FAB */
+#fab{
+  position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));right:16px;z-index:200;
+  display:flex;align-items:center;gap:10px;
+  padding:14px 20px;border-radius:18px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#080808;font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;
+  box-shadow:0 8px 32px rgba(200,169,110,.32),0 2px 8px rgba(0,0,0,.4);
+  transition:all .38s cubic-bezier(.34,1.56,.64,1);
+  transform:scale(0) translateY(20px);opacity:0;
+}
+#fab.visible{transform:scale(1) translateY(0);opacity:1}
+#fab:hover{filter:brightness(1.08);transform:scale(1.03) translateY(-2px)!important}
+#fab:active{transform:scale(.97)!important}
+#fab-badge{
+  position:absolute;top:-8px;right:-8px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--red);color:#fff;font-size:10px;font-weight:700;
+  display:none;align-items:center;justify-content:center;
+  border:2px solid var(--bg);font-variant-numeric:tabular-nums;
+}
+#fab-total{font-variant-numeric:tabular-nums}
+
+/* OVERLAY */
+#overlay{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,.62);backdrop-filter:blur(5px);
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+#overlay.show{opacity:1;pointer-events:all}
+
+/* DRAWER */
+#drawer{
+  position:fixed;bottom:0;left:0;right:0;z-index:400;
+  max-height:92vh;display:flex;flex-direction:column;
+  background:var(--bg2);border-top:1px solid var(--border);
+  border-radius:24px 24px 0 0;
+  transform:translateY(100%);
+  transition:transform .38s cubic-bezier(.32,.72,0,1);
+}
+#drawer.open{transform:translateY(0)}
+.drawer-handle{display:flex;justify-content:center;padding:12px 0 8px;cursor:pointer;flex-shrink:0}
+.drawer-handle-bar{width:40px;height:4px;border-radius:2px;background:var(--border2);transition:background .2s}
+.drawer-handle:hover .drawer-handle-bar{background:var(--gold3)}
+.drawer-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px 14px;flex-shrink:0;border-bottom:1px solid var(--border);
+}
+.drawer-title{font-size:22px;letter-spacing:-.02em}
+.drawer-subtitle{font-size:11px;color:var(--text3);margin-top:2px;font-variant-numeric:tabular-nums}
+.btn-clear{
+  font-size:11px;color:var(--text3);background:none;border:none;
+  cursor:pointer;padding:6px 10px;border-radius:8px;
+  font-family:'Outfit',sans-serif;transition:all .18s;
+}
+.btn-clear:hover{color:#e06060;background:rgba(139,26,26,.12)}
+#drawer-items{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.drawer-empty{display:flex;flex-direction:column;align-items:center;padding:48px 20px;color:var(--text3);gap:12px}
+.drawer-empty-icon{font-size:40px;opacity:.25}
+.drawer-item{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:10px}
+.drawer-thumb{width:52px;height:52px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:22px}
+.drawer-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.drawer-info{flex:1;min-width:0}
+.di-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.di-price{font-size:11px;color:var(--gold);margin-top:2px;font-variant-numeric:tabular-nums}
+.di-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.di-controls{display:flex;align-items:center;gap:5px}
+.d-qty-btn{
+  width:26px;height:26px;border:1px solid var(--border2);border-radius:7px;
+  background:var(--bg4);color:var(--text2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  transition:all .15s;line-height:1;
+}
+.d-qty-btn:hover{background:var(--gold);color:#080808;border-color:transparent}
+.d-qty-num{min-width:20px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.di-sub{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn-del{background:none;border:none;cursor:pointer;font-size:10px;color:var(--text3);font-family:'Outfit',sans-serif;transition:color .15s}
+.btn-del:hover{color:#e06060}
+
+/* FOOTER DRAWER */
+#drawer-footer{
+  padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:10px;flex-shrink:0;
+  background:var(--bg2);
+}
+.total-row{display:flex;justify-content:space-between;align-items:baseline}
+.total-label{font-size:13px;color:var(--text2)}
+.total-amount{
+  font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-variant-numeric:tabular-nums;
+}
+.btn-whatsapp{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 20px;border-radius:16px;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;
+  background:linear-gradient(135deg,#25D366,#1DB954);color:#fff;
+  box-shadow:0 6px 24px rgba(37,211,102,.22);
+  transition:all .2s;letter-spacing:.01em;
+}
+.btn-whatsapp:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-whatsapp:active{transform:scale(.97)}
+.btn-whatsapp svg{width:20px;height:20px;flex-shrink:0}
+.checkout-note{text-align:center;font-size:10px;color:var(--text3);letter-spacing:.03em}
+
+/* TOAST */
+#toast{
+  position:fixed;top:76px;left:50%;transform:translateX(-50%) translateY(-12px);
+  z-index:600;opacity:0;pointer-events:none;
+  background:var(--bg3);border:1px solid rgba(200,169,110,.22);
+  border-radius:100px;padding:10px 18px;
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:500;color:var(--text);
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+  white-space:nowrap;transition:opacity .25s,transform .25s;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast-icon{color:var(--gold)}
+
+/* SITE FOOTER */
+#site-footer{text-align:center;padding:40px 20px 20px;border-top:1px solid var(--border);margin-top:40px}
+#site-footer .fl{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:900;letter-spacing:.1em;margin-bottom:6px}
+#site-footer p{font-size:11px;color:var(--text3);letter-spacing:.1em;line-height:2}
+
+@keyframes pulseGold{0%,100%{box-shadow:0 8px 32px rgba(200,169,110,.32)}50%{box-shadow:0 8px 48px rgba(200,169,110,.55)}}
+#fab.pulse{animation:pulseGold 1.4s ease-in-out 3}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div>
+    <div class="nav-logo gold">BUFFALO</div>
+    <div class="nav-tagline">Remedios · Antioquia</div>
+  </div>
+  <div style="text-align:right">
+    <div style="font-size:10px;color:var(--text3);letter-spacing:.08em">Menú Online</div>
+    <div class="nav-status">● Abierto ahora</div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-eyebrow">
+    <span class="eyebrow-line"></span>
+    Alta Cocina · Pedidos a domicilio
+    <span class="eyebrow-line r"></span>
+  </div>
+  <h1 class="gold">BUFFALO</h1>
+  <p class="hero-sub">Restaurante Premium — Remedios, Antioquia</p>
+  <div class="hero-divider">
+    <span class="hero-divider-line"></span>
+    <span style="font-size:12px;color:var(--border2)" aria-hidden="true">◆</span>
+    <span class="hero-divider-line r"></span>
+  </div>
+</section>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="search" id="search-input" placeholder="Buscar en el menú…" autocomplete="off" aria-label="Buscar productos">
+  </div>
+</div>
+
+<div class="cat-wrap" role="tablist" aria-label="Filtrar por categoría">
+  <button class="cat-btn active" data-cat="Todos" role="tab" aria-selected="true">🍽 Todo el menú <span class="cat-count" id="count-Todos">0</span></button>
+  <button class="cat-btn" data-cat="Comidas" role="tab" aria-selected="false">🥩 Comidas <span class="cat-count" id="count-Comidas">0</span></button>
+  <button class="cat-btn" data-cat="Bebidas" role="tab" aria-selected="false">🥤 Bebidas <span class="cat-count" id="count-Bebidas">0</span></button>
+  <button class="cat-btn" data-cat="Combos" role="tab" aria-selected="false">🎯 Combos <span class="cat-count" id="count-Combos">0</span></button>
+</div>
+
+<div class="section-label">
+  <h2>Nuestro menú</h2>
+  <span class="section-count" id="visible-count">43 productos</span>
+</div>
+
+<main id="grid" role="list" aria-label="Menú del restaurante"></main>
+
+<div id="empty" role="status" aria-live="polite">
+  <span class="ei">🍽</span>
+  <p style="font-size:13px">No encontramos productos en esta categoría</p>
+</div>
+
+<footer id="site-footer">
+  <div class="fl gold">BUFFALO</div>
+  <p>
+    Restaurante Premium · Remedios, Antioquia<br>
+    📞 350 673 5606 · Pedidos por WhatsApp<br>
+    <span style="color:var(--border)">—</span><br>
+    Todos los precios en COP · IVA incluido
+  </p>
+</footer>
+
+<button id="fab" aria-label="Ver carrito" onclick="openDrawer()">
+  <span id="fab-badge" aria-live="polite" aria-atomic="true"></span>
+  <span style="font-size:18px" aria-hidden="true">🛒</span>
+  <span id="fab-total">$0</span>
+</button>
+
+<div id="overlay" onclick="closeDrawer()" aria-hidden="true"></div>
+
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+  <div class="drawer-handle" onclick="closeDrawer()" role="button" aria-label="Cerrar carrito" tabindex="0">
+    <div class="drawer-handle-bar"></div>
+  </div>
+  <div class="drawer-header">
+    <div>
+      <h2 class="font-display drawer-title">Tu pedido</h2>
+      <div class="drawer-subtitle" id="drawer-meta">0 ítems · $0</div>
+    </div>
+    <button class="btn-clear" onclick="clearCart()">Vaciar todo</button>
+  </div>
+  <div id="drawer-items" aria-live="polite"></div>
+  <div id="drawer-footer" style="display:none">
+    <div class="total-row">
+      <span class="total-label">Total del pedido</span>
+      <span class="total-amount" id="drawer-total">$0</span>
+    </div>
+    <button class="btn-whatsapp" onclick="checkout()">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Pedir por WhatsApp
+    </button>
+    <p class="checkout-note">Te abriremos WhatsApp con tu pedido completo listo para enviar</p>
+  </div>
+</aside>
+
+<div id="toast" role="status" aria-live="polite">
+  <span id="toast-icon">✦</span>
+  <span id="toast-msg">Producto agregado</span>
+</div>
+
+<script>
+const MENU=[
+  // COMIDAS (35)
+  {id:'c01',cat:'Comidas',name:'Churrasco Buffalo',desc:'400g de res madurada en seco, sal de Himalaya, mantequilla de hierbas y chimichurri artesanal',price:52000,img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75'},
+  {id:'c02',cat:'Comidas',name:'Costilla BBQ Premium',desc:'Rack de costilla de res ahumada 6h, glaseado de miel y chipotle, papas rústicas',price:68000,img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=75'},
+  {id:'c03',cat:'Comidas',name:'Picaña a la Brasa',desc:'Corte clásico gaucho 350g, punto exacto a pedido, ensalada de rúcula y parmesano',price:58000,img:'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=75'},
+  {id:'c04',cat:'Comidas',name:'Burger Buffalo Signature',desc:'200g carne premium, cheddar curado, cebolla caramelizada, tocino crocante, brioche artesanal',price:32000,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=75'},
+  {id:'c05',cat:'Comidas',name:'Alitas Crocantes',desc:'12 alitas empanizadas, salsa búfalo casera o miel-mostaza, apio y ranch',price:28000,img:'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&q=75'},
+  {id:'c06',cat:'Comidas',name:'Lomo al Trapo',desc:'Lomo de res envuelto en sal y carbón, técnica andina ancestral, punto garantizado',price:72000,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=75'},
+  {id:'c07',cat:'Comidas',name:'Pollo a la Parrilla',desc:'Pollo deshuesado marinado 24h en hierbas mediterráneas, papas al limón y tzatziki',price:38000,img:'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400&q=75'},
+  {id:'c08',cat:'Comidas',name:'Chorizo Artesanal',desc:'Chorizo de res y cerdo elaborado en casa, curado 48h, pan campesino y chimichurri',price:26000,img:'https://images.unsplash.com/photo-1529693662653-9d480da3579f?w=400&q=75'},
+  {id:'c09',cat:'Comidas',name:'Bandeja Paisa Gourmet',desc:'Frijoles cargamanto, chicharrón, huevo frito, aguacate, arroz, maduro, chorizo y hogao',price:42000,img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=75'},
+  {id:'c10',cat:'Comidas',name:'Salmón a la Plancha',desc:'Filete de salmón 220g, costra de sésamo, puré de coliflor y salsa de alcaparras',price:55000,img:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=75'},
+  {id:'c11',cat:'Comidas',name:'T-Bone 500g',desc:'El rey de los cortes. Madurado 21 días en seco. Solomo y filete separados por el hueso',price:85000,img:'https://images.unsplash.com/photo-1607532941433-304659e8198a?w=400&q=75'},
+  {id:'c12',cat:'Comidas',name:'Nachos de la Casa',desc:'Totopo artesanal, frijoles refritos, jalapeños, guacamole, pico de gallo y crema agria',price:24000,img:'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=400&q=75'},
+  {id:'c13',cat:'Comidas',name:'Pulpo a la Gallega',desc:'Pulpo cocido y salteado, papas cachelo, pimentón ahumado y aceite de oliva extra virgen',price:62000,img:'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=400&q=75'},
+  {id:'c14',cat:'Comidas',name:'Pasta Arrabiata Buffalo',desc:"Penne artesanal, salsa de tomate san marzano, 'nduja picante, pecorino y albahaca fresca",price:30000,img:'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&q=75'},
+  {id:'c15',cat:'Comidas',name:'Entraña a la Brasa',desc:'Corte skirt de res 300g, marinado con ajo negro y romero, chimichurri verde',price:48000,img:'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=400&q=75'},
+  {id:'c16',cat:'Comidas',name:'Tacos de Carnitas',desc:'3 tacos de maíz azul, carnitas confitadas 8h, cebolla morada encurtida y salsa verde',price:28000,img:'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&q=75'},
+  {id:'c17',cat:'Comidas',name:'Ceviche de Camarón',desc:'Camarón tigre en limón, coco y ají amarillo, chifles y cancha serrana',price:36000,img:'https://images.unsplash.com/photo-1604909052743-94e838986d24?w=400&q=75'},
+  {id:'c18',cat:'Comidas',name:'Cazuela de Mariscos',desc:'Caldo de mar con camarón, chipichipi, mejillón y calamar, pan de ajo rústico',price:58000,img:'https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=75'},
+  {id:'c19',cat:'Comidas',name:'Arepa de Chócolo',desc:'Arepa de mazorca fresca rellena de hogao, queso costeño y cuajada artesanal',price:18000,img:'https://images.unsplash.com/photo-1588165171080-c89acfa5ee83?w=400&q=75'},
+  {id:'c20',cat:'Comidas',name:'Risotto de Hongos',desc:'Carnaroli con porcini, shiitake y trufa negra, mantequilla de saúco y parmesano 24 meses',price:45000,img:'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400&q=75'},
+  {id:'c21',cat:'Comidas',name:'Pechuga Rellena',desc:'Pechuga de pollo con espinaca y queso de cabra, salsa de champiñones y tomillo',price:35000,img:'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=400&q=75'},
+  {id:'c22',cat:'Comidas',name:'Anticuchos Peruanos',desc:'Brochetas de corazón de res en ají panka, con choclo y papa sancochada',price:22000,img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=75'},
+  {id:'c23',cat:'Comidas',name:'Asado Negro',desc:'Res braseada 4h en papelón, vino y especias criollas, con mandoca y arroz',price:44000,img:'https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=75'},
+  {id:'c24',cat:'Comidas',name:'Pata Grill',desc:'Pata de cerdo ahumada 6h, piel crocante, sauerkraut casero y mostaza antigua',price:52000,img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=75'},
+  {id:'c25',cat:'Comidas',name:'Hamburguesa Veggie',desc:'Patty de garbanzo y betabel, cheddar vegano, aguacate, sprouts y mayonesa de chipotle',price:28000,img:'https://images.unsplash.com/photo-1540713434306-58505cf1b6fc?w=400&q=75'},
+  {id:'c26',cat:'Comidas',name:'Tilapia en Costra',desc:'Filete de tilapia en costra de maíz tostado, arroz de coco, plátano y salsa de mango',price:32000,img:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=75'},
+  {id:'c27',cat:'Comidas',name:'Tostones con Hogao',desc:'Plátano verde frito dos veces, hogao caramelizado, queso costeño y ají casero',price:16000,img:'https://images.unsplash.com/photo-1588165171080-c89acfa5ee83?w=400&q=75'},
+  {id:'c28',cat:'Comidas',name:'Carne Desmechada',desc:'Flank steak cocido 5h, desmechado, con yuca frita y guacamole rústico',price:34000,img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=75'},
+  {id:'c29',cat:'Comidas',name:'Pizza de Prosciutto',desc:'Masa madre, mozzarella de búfala, prosciutto di parma, rúcula y reducción de balsámico',price:38000,img:'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&q=75'},
+  {id:'c30',cat:'Comidas',name:'Steak Tartare',desc:'Res cruda a cuchillo, yema curada, alcaparras, mostaza y crostini de masa madre',price:42000,img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75'},
+  {id:'c31',cat:'Comidas',name:'Langostinos al Ajillo',desc:'8 langostinos en aceite de oliva, ajo negro, guindillas y vino blanco. Pan artesanal',price:65000,img:'https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=400&q=75'},
+  {id:'c32',cat:'Comidas',name:'Sancocho Trifásico',desc:'Caldo antioqueno con gallina, cerdo y res, mazorca, papa criolla y yuca',price:30000,img:'https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=75'},
+  {id:'c33',cat:'Comidas',name:'Codillo de Cerdo',desc:'Codillo braseado 3h en cerveza negra y miel, papas rössti y col agridulce',price:48000,img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=75'},
+  {id:'c34',cat:'Comidas',name:'Medallones de Cerdo',desc:'Solomillo de cerdo, salsa de naranja y jengibre, puré de batata y espárragos',price:40000,img:'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=400&q=75'},
+  {id:'c35',cat:'Comidas',name:'Bowl Mediterráneo',desc:'Quinua roja, falafel, hummus, taboulé, tzatziki, pepino y aceitunas kalamata',price:26000,img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=75'},
+  // BEBIDAS (8)
+  {id:'b01',cat:'Bebidas',name:'Limonada de Coco',desc:'Limón tahití exprimido al momento, leche de coco artesanal, menta y hielo granizado',price:12000,img:'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400&q=75'},
+  {id:'b02',cat:'Bebidas',name:'Jugo Natural Premium',desc:'Selección del día: lulo, maracuyá, guanábana, mora o mango Tommy. Sin azúcar añadida',price:10000,img:'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=75'},
+  {id:'b03',cat:'Bebidas',name:'Café de Origen',desc:'Café de altura del Suroeste antioqueño · 250ml · espresso, americano o colon',price:8000,img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=75'},
+  {id:'b04',cat:'Bebidas',name:'Cerveza Artesanal',desc:'Rotación de la casa: IPA tropical, Stout de chocolate o Wheat Ale de maracuyá · 500ml',price:16000,img:'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=400&q=75'},
+  {id:'b05',cat:'Bebidas',name:'Agua de Panela con Limón',desc:'Panela orgánica de Andes, Antioquia, con limón tahití · 500ml',price:7000,img:'https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=400&q=75'},
+  {id:'b06',cat:'Bebidas',name:'Michelada Buffalo',desc:'Cerveza fría con clamato, limón, sal, salsa inglesa y nuestro blend de especias secreto',price:18000,img:'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=400&q=75'},
+  {id:'b07',cat:'Bebidas',name:'Smoothie Verde',desc:'Espinaca baby, piña, manzana verde, jengibre y leche de almendra. Energía pura',price:13000,img:'https://images.unsplash.com/photo-1638176066905-5f9ef7ad424e?w=400&q=75'},
+  {id:'b08',cat:'Bebidas',name:'Tinto de Verano',desc:'Vino tinto joven, gaseosa de limón, naranja en rodajas y hielo. Refrescante y festivo',price:15000,img:'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=75'},
+  // COMBOS (4)
+  {id:'k01',cat:'Combos',name:'Combo Familiar Buffalo',desc:'Costilla BBQ 1kg + 4 Burger + Nachos + 4 Limonadas de Coco. Para 4 personas',price:158000,img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=75'},
+  {id:'k02',cat:'Combos',name:'Parrillada para 2',desc:'Churrasco 400g + Picaña 350g + Chorizo + Alitas 6uds + 2 Jugos naturales',price:128000,img:'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=400&q=75'},
+  {id:'k03',cat:'Combos',name:'Combo Ejecutivo',desc:'Plato principal a elección + Entrada + Bebida de la casa + Postre del día',price:42000,img:'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&q=75'},
+  {id:'k04',cat:'Combos',name:'Noche de Tapas',desc:'Anticuchos + Ceviche de camarón + Chorizo + Tostones + 2 Cervezas artesanales',price:86000,img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=75'},
+];
+
+// CARRITO
+let cart={};
+
+function fmt(n){return new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',minimumFractionDigits:0,maximumFractionDigits:0}).format(n)}
+function totalItems(){return Object.values(cart).reduce((s,q)=>s+q,0)}
+function totalPrice(){return Object.entries(cart).reduce((s,[id,q])=>{const p=MENU.find(m=>m.id===id);return s+(p?p.price*q:0)},0)}
+
+function addItem(id){cart[id]=(cart[id]||0)+1;const p=MENU.find(m=>m.id===id);showToast('✦ '+p.name+' agregado');updateAll();renderGrid()}
+function removeItem(id){if(!cart[id])return;cart[id]--;if(cart[id]<=0)delete cart[id];updateAll();renderGrid()}
+function deleteItem(id){delete cart[id];updateAll();renderGrid()}
+function clearCart(){cart={};updateAll();renderGrid()}
+
+function updateAll(){
+  const n=totalItems(),t=totalPrice();
+  const fab=document.getElementById('fab');
+  const badge=document.getElementById('fab-badge');
+  document.getElementById('fab-total').textContent=fmt(t);
+  if(n>0){
+    fab.classList.add('visible');
+    badge.textContent=n>99?'99+':n;
+    badge.style.display='flex';
+    fab.classList.remove('pulse');void fab.offsetWidth;fab.classList.add('pulse');
+  }else{fab.classList.remove('visible');badge.style.display='none'}
+  document.getElementById('drawer-meta').textContent=n+' '+(n===1?'ítem':'ítems')+' · '+fmt(t);
+  document.getElementById('drawer-total').textContent=fmt(t);
+  renderDrawer();
+}
+
+function renderDrawer(){
+  const wrap=document.getElementById('drawer-items');
+  const footer=document.getElementById('drawer-footer');
+  const keys=Object.keys(cart);
+  if(keys.length===0){
+    wrap.innerHTML='<div class="drawer-empty"><span class="drawer-empty-icon">🛒</span><p style="font-size:13px">Tu carrito está vacío</p></div>';
+    footer.style.display='none';return;
+  }
+  footer.style.display='flex';
+  wrap.innerHTML=keys.map(id=>{
+    const p=MENU.find(m=>m.id===id);if(!p)return'';
+    const q=cart[id];
+    const img=p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">`:'';
+    return`<div class="drawer-item">
+      <div class="drawer-thumb">${img}<span style="${p.img?'display:none':''}">🍽</span></div>
+      <div class="drawer-info">
+        <div class="di-name">${p.name}</div>
+        <div class="di-price">${fmt(p.price)} c/u</div>
+      </div>
+      <div class="di-right">
+        <div class="di-controls">
+          <button class="d-qty-btn" onclick="removeItem('${id}')" aria-label="Reducir">−</button>
+          <span class="d-qty-num">${q}</span>
+          <button class="d-qty-btn" onclick="addItem('${id}')" aria-label="Aumentar">+</button>
+        </div>
+        <div class="di-sub">${fmt(p.price*q)}</div>
+        <button class="btn-del" onclick="deleteItem('${id}')">Eliminar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show');document.body.style.overflow='hidden';renderDrawer()}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');document.body.style.overflow=''}
+
+function checkout(){
+  const keys=Object.keys(cart);if(!keys.length)return;
+  const lines=keys.map(id=>{const p=MENU.find(m=>m.id===id);return`- ${cart[id]}x ${p.name} (${fmt(p.price*cart[id])})`}).join('\n');
+  const msg=`Hola Restaurante BUFFALO, quiero hacer el siguiente pedido:\n${lines}\nTotal: ${fmt(totalPrice())} COP.\nDirección de entrega: `;
+  window.open(`https://wa.me/573506735606?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');
+}
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+let activecat='Todos',searchQ='';
+function getFiltered(){
+  return MENU.filter(p=>{
+    const catOk=activecat==='Todos'||p.cat===activecat;
+    const q=searchQ.toLowerCase().trim();
+    return catOk&&(!q||p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q));
+  });
+}
+
+const catEmoji=c=>c==='Comidas'?'🥩':c==='Bebidas'?'🥤':'🎯';
+
+function renderGrid(){
+  const grid=document.getElementById('grid');
+  const empty=document.getElementById('empty');
+  const list=getFiltered();
+  document.getElementById('visible-count').textContent=list.length+' '+(list.length===1?'producto':'productos');
+  if(!list.length){grid.innerHTML='';empty.style.display='flex';return}
+  empty.style.display='none';
+  grid.innerHTML=list.map((p,i)=>{
+    const q=cart[p.id]||0;
+    const footerBtn=q===0
+      ?`<button class="btn-add" onclick="addItem('${p.id}')"><span style="font-size:13px">+</span> Agregar</button>`
+      :`<div class="qty-ctrl"><button class="qty-btn" onclick="removeItem('${p.id}')">−</button><span class="qty-num">${q}</span><button class="qty-btn" onclick="addItem('${p.id}')">+</button></div>`;
+    return`<article class="card" role="listitem" style="animation-delay:${(i%8)*45}ms">
+      <div class="card-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+        <div class="card-placeholder">${catEmoji(p.cat)}</div>
+        <span class="card-badge">${p.cat}</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">${p.name}</h3>
+        <p class="card-desc">${p.desc}</p>
+        <div class="card-footer">
+          <span class="card-price">${fmt(p.price)}</span>
+          ${footerBtn}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+// Counts
+const counts={Todos:MENU.length,Comidas:0,Bebidas:0,Combos:0};
+MENU.forEach(p=>counts[p.cat]++);
+Object.entries(counts).forEach(([k,v])=>{const el=document.getElementById('count-'+k);if(el)el.textContent=v});
+
+// Category buttons
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+    btn.classList.add('active');btn.setAttribute('aria-selected','true');
+    activecat=btn.dataset.cat;renderGrid();
+  });
+});
+
+// Search
+let sDebounce;
+document.getElementById('search-input').addEventListener('input',e=>{
+  clearTimeout(sDebounce);sDebounce=setTimeout(()=>{searchQ=e.target.value;renderGrid()},180);
+});
+
+// Swipe to close
+(function(){
+  const d=document.getElementById('drawer');
+  let sy=0,dragging=false;
+  d.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;dragging=true},{passive:true});
+  d.addEventListener('touchmove',e=>{if(!dragging)return;const dy=e.touches[0].clientY-sy;if(dy>0)d.style.transform=`translateY(${dy}px)`},{passive:true});
+  d.addEventListener('touchend',e=>{const dy=e.changedTouches[0].clientY-sy;d.style.transform='';if(dy>80)closeDrawer();dragging=false});
+})();
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+// INIT
+renderGrid();
+updateAll();
+</script>
+</body>
+</html>
